@@ -100,7 +100,7 @@ def main():
 <p><a href="{SITE}/">Visit Florida Learning Hub</a></p></td></tr>
 <tr><td style="background:#e7f2f0;text-align:center;font-size:12px;line-height:1.8">
 <strong>Florida Learning Hub</strong><br>Educational Publishing &bull; Florida History &bull; Teaching Resources<br>
-A publishing imprint supported by L&amp;W Elite Services LLC<br><br>
+<br>
 PO Box 691235<br>Vero Beach, FL 32969<br>United States<br>
 <a href="{SITE}/">floridalearninghub.org</a><br><br>
 You're receiving this email because you subscribed to Florida Learning Hub updates.<br>
