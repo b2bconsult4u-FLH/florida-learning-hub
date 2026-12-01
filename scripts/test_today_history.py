@@ -113,5 +113,26 @@ class PublicationTests(unittest.TestCase):
         self.assertIn('summary_large_image', done)
         self.assertEqual(publish.complete_head(item, done), done)
 
+    def test_terms_link_is_added_to_the_footer_once(self):
+        privacy = '<a href="privacy-and-your-data.html">Privacy &amp; Your Data</a>'
+        page = f'<p>{privacy}</p><footer>{privacy}</footer>'
+        linked = publish.add_terms_link(page)
+        self.assertEqual(linked.count('terms-and-conditions.html'), 1)
+        self.assertIn('terms-and-conditions.html', linked.split('<footer')[1])
+        self.assertEqual(publish.add_terms_link(linked), linked)
+        self.assertEqual(publish.add_terms_link(privacy), privacy)
+
+    def test_new_pages_carry_the_owner_notice_and_a_plain_footer(self):
+        item = dict(publish_date='2027-01-02')
+        page = '<main><article><p>Story</p></article></main><footer><div>© 2026 Florida Learning Hub · Motto</div></footer>'
+        done = publish.apply_ownership(item, page)
+        self.assertIn('© 2027 Wm. E. McMullen II</p></main>', done)
+        self.assertIn('<div>Florida Learning Hub · Motto</div>', done)
+        self.assertEqual(publish.apply_ownership(item, done), done)
+        credited = page.replace('<p>Story</p>', '<p>© 2026 Florida Learning Hub. All rights reserved.</p>')
+        self.assertEqual(publish.apply_ownership(item, credited).count('Wm. E. McMullen II'), 1)
+        owned = page.replace('© 2026 Florida Learning Hub · Motto', '© 2026 Wm. E. McMullen II')
+        self.assertEqual(publish.apply_ownership(item, owned), owned)
+
 if __name__ == '__main__':
     unittest.main()

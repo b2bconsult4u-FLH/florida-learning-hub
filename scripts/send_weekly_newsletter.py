@@ -18,7 +18,8 @@ API = "https://api.brevo.com/v3"
 LIST_ID = int(os.getenv("BREVO_LIST_ID", "4"))
 SENDER = {"name": "Florida Learning Hub", "email": "updates@floridalearninghub.org"}
 LIMIT = 300
-EXCLUDE = {"index.html", "today-in-florida-history.html", "privacy-and-your-data.html", "404.html"}
+EXCLUDE = {"index.html", "today-in-florida-history.html", "privacy-and-your-data.html",
+           "terms-and-conditions.html", "404.html"}
 END = dt.datetime.now(dt.timezone.utc)
 # The preceding Monday through Saturday, in America/New_York, is determined by workflow.
 WEEK_END = dt.date.fromisoformat(os.environ["FLH_WEEK_END"])
@@ -99,7 +100,7 @@ def main():
 <p><a href="{SITE}/">Visit Florida Learning Hub</a></p></td></tr>
 <tr><td style="background:#e7f2f0;text-align:center;font-size:12px;line-height:1.8">
 <strong>Florida Learning Hub</strong><br>Educational Publishing &bull; Florida History &bull; Teaching Resources<br>
-A publishing imprint supported by L&amp;W Elite Services LLC<br><br>
+<br>
 PO Box 691235<br>Vero Beach, FL 32969<br>United States<br>
 <a href="{SITE}/">floridalearninghub.org</a><br><br>
 You're receiving this email because you subscribed to Florida Learning Hub updates.<br>
