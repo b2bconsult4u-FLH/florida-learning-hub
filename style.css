@@ -89,3 +89,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ac
 .home-page .sandbar-hero:after{background:linear-gradient(90deg,rgba(0,36,47,.84) 0,rgba(0,36,47,.7) 55%,rgba(0,36,47,.04) 100%)}
 @media(max-width:1000px){.home-page .sandbar-hero:after{background:linear-gradient(90deg,rgba(0,36,47,.82) 0,rgba(0,36,47,.68) 75%,rgba(0,36,47,.36) 100%)}}
 @media(max-width:560px){.home-page .sandbar-hero:after{background:linear-gradient(90deg,rgba(0,36,47,.8),rgba(0,36,47,.62))}}
+/* Home button: circular Florida Learning Hub medallion */
+.brand-tree{background:url('assets/flh-medallion.webp') center/contain no-repeat;clip-path:none;filter:none;width:104px;height:104px;justify-self:center}
+@media(max-width:1000px){.brand-tree{width:96px;height:96px;background-size:contain}}
+@media(max-width:850px){.brand-tree{width:88px;height:88px;background-size:contain}}
+@media(max-width:560px){.brand-tree{width:76px;height:76px;background-size:contain;background-position:center}}
