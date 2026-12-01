@@ -130,6 +130,16 @@ def complete_head(item, article):
         article = article.replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">')
     return article.replace('</head>', extra + '</head>', 1)
 
+def add_terms_link(article):
+    """Add the Terms link beside the footer privacy link when a staged page omits it."""
+    if 'href="terms-and-conditions.html"' in article:
+        return article
+    privacy = '<a href="privacy-and-your-data.html">Privacy &amp; Your Data</a>'
+    head, found, foot = article.rpartition('<footer')
+    if not found:
+        return article
+    return head + found + foot.replace(privacy, privacy + '<a href="terms-and-conditions.html">Terms &amp; Conditions</a>', 1)
+
 def main():
     today = os.getenv('FLH_TODAY') or datetime.now(ZoneInfo('America/New_York')).date().isoformat()
     manifest = ROOT / 'today-history-queue/manifest.json'
@@ -181,7 +191,7 @@ def main():
     # Validate all structure before writing. Existing live articles are preserved.
     files = {archive_path: archive, home_path: home, manifest: json.dumps(data, indent=2) + '\n'}
     if not live.exists():
-        files[live] = complete_head(item, staged.read_text())
+        files[live] = add_terms_link(complete_head(item, staged.read_text()))
     for path, text in files.items():
         if not path.exists() or path.read_text() != text:
             path.write_text(text)

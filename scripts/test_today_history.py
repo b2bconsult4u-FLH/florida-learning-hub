@@ -113,5 +113,14 @@ class PublicationTests(unittest.TestCase):
         self.assertIn('summary_large_image', done)
         self.assertEqual(publish.complete_head(item, done), done)
 
+    def test_terms_link_is_added_to_the_footer_once(self):
+        privacy = '<a href="privacy-and-your-data.html">Privacy &amp; Your Data</a>'
+        page = f'<p>{privacy}</p><footer>{privacy}</footer>'
+        linked = publish.add_terms_link(page)
+        self.assertEqual(linked.count('terms-and-conditions.html'), 1)
+        self.assertIn('terms-and-conditions.html', linked.split('<footer')[1])
+        self.assertEqual(publish.add_terms_link(linked), linked)
+        self.assertEqual(publish.add_terms_link(privacy), privacy)
+
 if __name__ == '__main__':
     unittest.main()
