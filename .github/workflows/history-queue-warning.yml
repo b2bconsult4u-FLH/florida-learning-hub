@@ -1,0 +1,51 @@
+name: FLH History Queue Warning
+
+# Runs after every publication attempt (including the Cloudflare clock's), when
+# the queue changes, and once each morning as a fallback.
+on:
+  workflow_run:
+    workflows: ['Publish Today in Florida History']
+    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/history-queue-warning.yml'
+      - 'scripts/check_history_queue.py'
+      - 'scripts/test_history_queue.py'
+      - 'today-history-queue/**'
+  schedule:
+    - cron: '47 7 * * *'
+      timezone: America/New_York
+  workflow_dispatch:
+    inputs:
+      warn_below_days:
+        description: Optional warning level for a controlled test
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: flh-history-queue-warning
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test the queue warning
+        run: python scripts/test_history_queue.py
+      - name: Check the queue and update the warning
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FLH_WARN_BELOW_DAYS: ${{ inputs.warn_below_days }}
+        run: python scripts/check_history_queue.py
