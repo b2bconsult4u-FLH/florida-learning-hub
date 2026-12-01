@@ -122,5 +122,17 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(publish.add_terms_link(linked), linked)
         self.assertEqual(publish.add_terms_link(privacy), privacy)
 
+    def test_new_pages_carry_the_owner_notice_and_a_plain_footer(self):
+        item = dict(publish_date='2027-01-02')
+        page = '<main><article><p>Story</p></article></main><footer><div>© 2026 Florida Learning Hub · Motto</div></footer>'
+        done = publish.apply_ownership(item, page)
+        self.assertIn('© 2027 Wm. E. McMullen II</p></main>', done)
+        self.assertIn('<div>Florida Learning Hub · Motto</div>', done)
+        self.assertEqual(publish.apply_ownership(item, done), done)
+        credited = page.replace('<p>Story</p>', '<p>© 2026 Florida Learning Hub. All rights reserved.</p>')
+        self.assertEqual(publish.apply_ownership(item, credited).count('Wm. E. McMullen II'), 1)
+        owned = page.replace('© 2026 Florida Learning Hub · Motto', '© 2026 Wm. E. McMullen II')
+        self.assertEqual(publish.apply_ownership(item, owned), owned)
+
 if __name__ == '__main__':
     unittest.main()

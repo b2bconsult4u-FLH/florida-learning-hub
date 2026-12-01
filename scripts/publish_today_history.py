@@ -140,6 +140,30 @@ def add_terms_link(article):
         return article
     return head + found + foot.replace(privacy, privacy + '<a href="terms-and-conditions.html">Terms &amp; Conditions</a>', 1)
 
+FLH_FOOTER_NOTICE = re.compile(r'(?:©|&copy;) ?(?:\d{4} )?Florida Learning Hub(?:\. All rights reserved\.)?')
+
+def footer_name_only(article):
+    """The site footer names Florida Learning Hub without claiming the copyright."""
+    head, found, foot = article.rpartition('<footer')
+    if not found:
+        return article
+    return head + found + FLH_FOOTER_NOTICE.sub('Florida Learning Hub', foot, count=1)
+
+def apply_ownership(item, article):
+    """Where the footer credits Florida Learning Hub, put the owner's notice on the work."""
+    head, found, foot = article.rpartition('<footer')
+    if not found or not FLH_FOOTER_NOTICE.search(foot):
+        return article
+    notice = f'© {item["publish_date"][:4]} Wm. E. McMullen II'
+    match = re.search(r'<main\b.*?</main>', head, re.S)
+    if match:
+        body = FLH_FOOTER_NOTICE.sub(notice, match[0])
+        if not re.search(r'(?:©|&copy;) ?(?:\d{4} )?Wm\. E\. McMullen', body):
+            line = f'<p class="copyright-line" style="text-align:center;font-size:.9rem;margin:1.5rem 1rem">{notice}</p>'
+            body = body.removesuffix('</main>') + line + '</main>'
+        head = head[:match.start()] + body + head[match.end():]
+    return footer_name_only(head + found + foot)
+
 def main():
     today = os.getenv('FLH_TODAY') or datetime.now(ZoneInfo('America/New_York')).date().isoformat()
     manifest = ROOT / 'today-history-queue/manifest.json'
@@ -191,7 +215,7 @@ def main():
     # Validate all structure before writing. Existing live articles are preserved.
     files = {archive_path: archive, home_path: home, manifest: json.dumps(data, indent=2) + '\n'}
     if not live.exists():
-        files[live] = add_terms_link(complete_head(item, staged.read_text()))
+        files[live] = add_terms_link(apply_ownership(item, complete_head(item, staged.read_text())))
     for path, text in files.items():
         if not path.exists() or path.read_text() != text:
             path.write_text(text)
