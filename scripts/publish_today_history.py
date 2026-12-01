@@ -95,6 +95,41 @@ def validate_images(item, article):
                 raise ValueError('Associated local image missing: ' + image['src'])
 
 
+SITE = 'https://floridalearninghub.org'
+PAGE_STANDARD_FROM = '2026-12-02'
+
+def validate_page(item, article):
+    """Stop a newly queued entry that lacks the standard layout or search description."""
+    if item['publish_date'] < PAGE_STANDARD_FROM:
+        return
+    required = {
+        'mobile viewport': 'name="viewport"',
+        'meta description': 'name="description"',
+        'site stylesheet': 'style.css',
+        'primary navigation': 'id="primary-nav"',
+        'privacy link': 'href="privacy-and-your-data.html"',
+    }
+    missing = [name for name, marker in required.items() if marker not in article]
+    if missing:
+        raise ValueError('Staged page is incomplete: ' + ', '.join(missing))
+
+def complete_head(item, article):
+    """Fill in the favicon and social preview image when a staged page omits them."""
+    if '</head>' not in article:
+        return article
+    extra = ''
+    if 'rel="icon"' not in article:
+        extra += '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
+    if 'property="og:image"' not in article:
+        parser = ArticleImages()
+        parser.feed(article)
+        sources = [x['src'] for x in item.get('images', [])] + [x.get('src') for x in parser.images]
+        source = next((x for x in sources if x), 'assets/share-default.jpg')
+        url = source if source.startswith('https://') else SITE + '/' + source.lstrip('/')
+        extra += f'<meta property="og:image" content="{escape(url)}"><meta name="twitter:image" content="{escape(url)}">'
+        article = article.replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">')
+    return article.replace('</head>', extra + '</head>', 1)
+
 def main():
     today = os.getenv('FLH_TODAY') or datetime.now(ZoneInfo('America/New_York')).date().isoformat()
     manifest = ROOT / 'today-history-queue/manifest.json'
@@ -108,6 +143,8 @@ def main():
         raise ValueError(f'Approved staged article missing: {staged}')
     validate_editorial(item, staged.read_text())
     validate_images(item, staged.read_text())
+    if not live.exists():
+        validate_page(item, staged.read_text())
     if live.exists():
         validate_images(item, live.read_text())
     archive_path, home_path = ROOT / 'today-in-florida-history.html', ROOT / 'index.html'
@@ -144,7 +181,7 @@ def main():
     # Validate all structure before writing. Existing live articles are preserved.
     files = {archive_path: archive, home_path: home, manifest: json.dumps(data, indent=2) + '\n'}
     if not live.exists():
-        files[live] = staged.read_text()
+        files[live] = complete_head(item, staged.read_text())
     for path, text in files.items():
         if not path.exists() or path.read_text() != text:
             path.write_text(text)

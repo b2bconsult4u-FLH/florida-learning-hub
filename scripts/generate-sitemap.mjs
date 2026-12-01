@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const origin = "https://floridalearninghub.org";
 const pages = readdirSync(root)
-  .filter((name) => name.endsWith(".html"))
+  .filter((name) => name.endsWith(".html") && name !== "404.html")
   .sort((a, b) => a === "index.html" ? -1 : b === "index.html" ? 1 : a.localeCompare(b));
 const canonical = (name) => name === "index.html" ? origin + "/" : origin + "/" + name;
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +

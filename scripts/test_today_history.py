@@ -97,5 +97,21 @@ class PublicationTests(unittest.TestCase):
         bodies['https://floridalearninghub.org/today-new.html'] = '<h1>New</h1>'
         self.assertEqual(verification.verify(item, bodies.__getitem__), ['article: expected publication content missing'])
 
+    def test_new_pages_must_be_complete(self):
+        item = dict(publish_date='2026-12-02')
+        with self.assertRaisesRegex(ValueError, 'Staged page is incomplete'):
+            publish.validate_page(item, '<html><head></head><body></body></html>')
+        publish.validate_page(item, 'name="viewport" name="description" style.css id="primary-nav" href="privacy-and-your-data.html"')
+        publish.validate_page(dict(publish_date='2026-10-01'), 'older entry')
+
+    def test_head_completion_adds_preview_image_once(self):
+        item = dict(images=[dict(src='assets/history/photo.jpg')])
+        page = '<html><head><meta name="twitter:card" content="summary"></head><body></body></html>'
+        done = publish.complete_head(item, page)
+        self.assertIn('property="og:image" content="https://floridalearninghub.org/assets/history/photo.jpg"', done)
+        self.assertIn('rel="icon"', done)
+        self.assertIn('summary_large_image', done)
+        self.assertEqual(publish.complete_head(item, done), done)
+
 if __name__ == '__main__':
     unittest.main()
