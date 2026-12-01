@@ -18,7 +18,7 @@ API = "https://api.brevo.com/v3"
 LIST_ID = int(os.getenv("BREVO_LIST_ID", "4"))
 SENDER = {"name": "Florida Learning Hub", "email": "updates@floridalearninghub.org"}
 LIMIT = 300
-EXCLUDE = {"index.html", "today-in-florida-history.html", "privacy-and-your-data.html"}
+EXCLUDE = {"index.html", "today-in-florida-history.html", "privacy-and-your-data.html", "404.html"}
 END = dt.datetime.now(dt.timezone.utc)
 # The preceding Monday through Saturday, in America/New_York, is determined by workflow.
 WEEK_END = dt.date.fromisoformat(os.environ["FLH_WEEK_END"])

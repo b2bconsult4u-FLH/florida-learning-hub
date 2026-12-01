@@ -34,7 +34,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install publisher dependencies
-        run: pip install --disable-pip-version-check google-api-python-client google-auth python-docx requests
+        run: pip install --disable-pip-version-check google-api-python-client google-auth python-docx requests pillow
 
       - name: Find eligible approved Mini articles
         id: queue
