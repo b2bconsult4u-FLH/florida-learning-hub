@@ -1150,6 +1150,29 @@
           "source_url": "https://floridalearninghub.org/assets/history/november-30-scott-party.png"
         }
       ]
+    },
+    {
+      "publish_date": "2026-12-01",
+      "display_date": "December 1",
+      "status": "Approved for Publication",
+      "title": "Florida\u2019s First U.S. Senators Take Their Oaths",
+      "link_title": "Florida\u2019s First U.S. Senators Take Their Oaths",
+      "summary": "1845 \u2014 David Levy and James Diament Westcott Jr. enter the Senate, giving the new state its first two members in Congress\u2019s upper chamber.",
+      "staged_file": "2026-12-01.html",
+      "live_file": "today-december-1-1845-florida-first-senators.html",
+      "approval": {
+        "approved_by": "Bill McMullen",
+        "approved_date": "2026-11-30",
+        "instruction": "Send it to GetHub"
+      },
+      "images": [
+        {
+          "src": "assets/history/david-levy-yulee-1859.jpg",
+          "credit": "Julian Vannerson, 1859. Library of Congress; image prepared by John Osborne, Dickinson College.",
+          "source_url": "https://hd.housedivided.dickinson.edu/node/40583",
+          "rights": "Public domain historical photograph, 1859; photographer Julian Vannerson (1827\u20131875)."
+        }
+      ]
     }
   ]
 }
