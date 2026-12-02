@@ -1177,12 +1177,17 @@
     {
       "publish_date": "2026-12-02",
       "display_date": "December 2",
-      "status": "Awaiting Approval",
+      "status": "Approved for Publication",
       "title": "Columbia Carries Four Telescopes into Orbit",
       "link_title": "Columbia Carries Four Telescopes into Orbit",
       "summary": "1990 \u2014 The space shuttle lifts off from Kennedy Space Center with ASTRO-1, a four-telescope observatory for ultraviolet and X-ray astronomy.",
       "staged_file": "2026-12-02.html",
       "live_file": "today-december-2-1990-columbia-astro-1.html",
+      "approval": {
+        "approved_by": "Bill McMullen",
+        "approved_date": "2026-12-02",
+        "instruction": "all of them are approved.  Send them to the scheduler and post the one for 12/2/26"
+      },
       "images": [
         {
           "src": "assets/history/december-2-astro-1.webp",
