@@ -1863,6 +1863,87 @@
           "rights": "Original editorial graphic \u00a9 2026 Wm. E. McMullen II, authorized for Florida Learning Hub publication."
         }
       ]
+    },
+    {
+      "publish_date": "2027-01-01",
+      "display_date": "January 1",
+      "status": "Approved for Publication",
+      "title": "A $400 Ticket Across Tampa Bay",
+      "link_title": "A $400 Ticket Across Tampa Bay",
+      "summary": "1914 \u2014 A flying boat carried its first paying passenger from St. Petersburg to Tampa, opening a scheduled airline.",
+      "staged_file": "2027-01-01.html",
+      "live_file": "today-january-1-1914-the-st-petersburg-tampa-airboat-line.html",
+      "editorial_requirements": {
+        "minimum_narrative_words": 1000,
+        "classroom_resources": true
+      },
+      "images": [
+        {
+          "src": "assets/history/january-1-benoist-airboat.webp",
+          "credit": "Smithsonian National Air and Space Museum, via Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:First_flight_by_St._Petersburg-Tampa_Airboat_Line.jpg",
+          "rights": "January 1914 photograph identified as public domain on the linked item record."
+        }
+      ],
+      "approval": {
+        "approved_by": "Bill McMullen",
+        "approved_date": "2026-12-31",
+        "instruction": "Those sound great.  Que them up for launch"
+      }
+    },
+    {
+      "publish_date": "2027-01-02",
+      "display_date": "January 2",
+      "status": "Approved for Publication",
+      "title": "A Prohibition Party Governor Takes the Oath in Tallahassee",
+      "link_title": "A Prohibition Party Governor Takes the Oath in Tallahassee",
+      "summary": "1917 \u2014 Sidney J. Catts took office after a disputed Democratic primary and a general-election victory on a different party\u2019s ticket.",
+      "staged_file": "2027-01-02.html",
+      "live_file": "today-january-2-1917-sidney-catts-inauguration.html",
+      "editorial_requirements": {
+        "minimum_narrative_words": 1000,
+        "classroom_resources": true
+      },
+      "images": [
+        {
+          "src": "assets/history/january-2-sidney-catts.webp",
+          "credit": "Bain News Service, Library of Congress",
+          "source_url": "https://www.loc.gov/item/2014702982/",
+          "rights": "Library of Congress reports no known restrictions on publication for this item."
+        }
+      ],
+      "approval": {
+        "approved_by": "Bill McMullen",
+        "approved_date": "2026-12-31",
+        "instruction": "Those sound great.  Que them up for launch"
+      }
+    },
+    {
+      "publish_date": "2027-01-03",
+      "display_date": "January 3",
+      "status": "Approved for Publication",
+      "title": "Washington Breaks With Cuba as Miami Receives Young Refugees",
+      "link_title": "Washington Breaks With Cuba as Miami Receives Young Refugees",
+      "summary": "1961 \u2014 The United States closed its embassy in Havana, while a program already bringing Cuban children to Miami found a way to continue.",
+      "staged_file": "2027-01-03.html",
+      "live_file": "today-january-3-1961-us-cuba-break-and-miami.html",
+      "editorial_requirements": {
+        "minimum_narrative_words": 1000,
+        "classroom_resources": true
+      },
+      "images": [
+        {
+          "src": "assets/history/january-3-cuba-diplomatic-memo.webp",
+          "credit": "National Archives, Record Group 59, General Records of the Department of State",
+          "source_url": "https://text-message.blogs.archives.gov/2015/07/07/the-end-of-the-beginning-cuba/",
+          "rights": "Public-domain U.S. federal government memorandum reproduced by the National Archives."
+        }
+      ],
+      "approval": {
+        "approved_by": "Bill McMullen",
+        "approved_date": "2026-12-31",
+        "instruction": "Those sound great.  Que them up for launch"
+      }
     }
   ]
 }
